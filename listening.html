@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>IELTS Listening Practice</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #fff;
+      margin: 20px;
+    }
+    h1, h2 {
+      font-size: 18px;
+    }
+    .muted {
+      color: #555;
+      font-size: 14px;
+    }
+    form label {
+      display: block;
+      margin: 10px 0 4px;
+      font-weight: bold;
+    }
+    input[type=text] {
+      padding: 5px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      width: 200px;
+    }
+    .btn {
+      background: #2e8b2e;
+      color: white;
+      padding: 8px 14px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      margin: 8px 5px 0 0;
+    }
+    .btn:hover {
+      opacity: 0.9;
+    }
+    audio {
+      margin: 10px 0;
+      width: 100%;
+    }
+    #result {
+      margin-top: 15px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h2>Questions 1-10</h2>
+  <p class="muted">Complete the form below.<br>
+  Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer.</p>
+
+  <h3>Bicycle Rental Form</h3>
+  <p>Upload your audio file (MP3):</p>
+  <input type="file" id="audioFile" accept="audio/*">
+  <audio id="player" controls></audio>
+
+  <form id="quiz" onsubmit="return false">
+    <label>1. Type of bicycle:</label>
+    <input type="text" id="q1">
+
+    <label>2. Special price (£):</label>
+    <input type="text" id="q2">
+
+    <label>3. Deposit (£):</label>
+    <input type="text" id="q3">
+
+    <label>4. Insurance as against:</label>
+    <input type="text" id="q4">
+
+    <label>5. Two ___ head and tail:</label>
+    <input type="text" id="q5">
+
+    <h3>Not included in the price:</h3>
+
+    <label>6.</label>
+    <input type="text" id="q6">
+
+    <label>7. Rent a ___ at £3:</label>
+    <input type="text" id="q7">
+
+    <label>8. The shop has a ___ for repeat customers:</label>
+    <input type="text" id="q8">
+
+    <label>9. Tomorrow, the shop closes at:</label>
+    <input type="text" id="q9">
+
+    <label>10. Contact name:</label>
+    <input type="text" id="q10">
+
+    <br>
+    <button class="btn" onclick="checkAnswers()">Submit Answers</button>
+    <button class="btn" onclick="showAnswers()">Show Answers</button>
+  </form>
+
+  <div id="result"></div>
+
+  <script>
+    // Upload file audio
+    document.getElementById('audioFile').addEventListener('change', function(e){
+      const file = e.target.files[0];
+      if(file){
+        const url = URL.createObjectURL(file);
+        document.getElementById('player').src = url;
+      }
+    });
+
+    // Đáp án mẫu
+    const answers = {
+      q1: "mountain bike",
+      q2: "20",
+      q3: "deposit",
+      q4: "damage",
+      q5: "lights",
+      q6: "repairs",
+      q7: "helmet",
+      q8: "discount",
+      q9: "six",
+      q10: "john smith"
+    };
+
+    function normalize(s){ return (s||'').trim().toLowerCase(); }
+
+    function checkAnswers(){
+      let score=0;
+      for(let i=1;i<=10;i++){
+        const id="q"+i;
+        const val=normalize(document.getElementById(id).value);
+        if(val===normalize(answers[id])) score++;
+      }
+      document.getElementById("result").innerText = "Score: " + score + "/10";
+    }
+
+    function showAnswers(){
+      for(let i=1;i<=10;i++){
+        const id="q"+i;
+        document.getElementById(id).value = answers[id];
+      }
+    }
+  </script>
+</body>
+</html>
